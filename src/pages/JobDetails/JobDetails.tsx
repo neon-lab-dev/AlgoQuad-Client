@@ -28,7 +28,12 @@ interface Job {
   responsibilities: string[];
   qualifications: string[];
   perks: string[];
-  applicationDeadline?: string; // <-- Added deadline
+  applicationDeadline?: string;
+  salary: {
+    min: number;
+    max: number;
+    currency: string;
+  };
 }
 
 const JobDetails: React.FC = () => {
@@ -62,21 +67,21 @@ const JobDetails: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f8f6f1]">
-        <div className="w-12 h-12 border-4 border-[#32AADB] border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-screen flex items-center justify-center bg-background-5">
+        <div className="w-12 h-12 border-4 border-primary-5 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   if (error || !job) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#f8f6f1]">
-        <h2 className="text-2xl font-bold text-[#0d0d0d] mb-4">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-background-5">
+        <h2 className="text-2xl font-bold text-neutral-5 mb-4">
           {error || "Job not found"}
         </h2>
         <button
           onClick={() => navigate("/career")}
-          className="text-[#32AADB] hover:underline flex items-center gap-2"
+          className="text-primary-5 hover:underline flex items-center gap-2"
         >
           <FiArrowLeft /> Back to Careers
         </button>
@@ -111,12 +116,12 @@ const JobDetails: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#f8f6f1] min-h-screen pb-24 pt-32">
+    <div className="bg-background-5 min-h-screen pb-24 pt-32">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Button */}
         <button
           onClick={() => navigate("/career")}
-          className="flex items-center gap-2 text-[#4a4a4a] hover:text-[#32AADB] font-medium mb-8 transition-colors"
+          className="flex items-center gap-2 text-neutral-10 hover:text-primary-5 font-medium mb-8 transition-colors"
         >
           <FiArrowLeft /> Back to all jobs
         </button>
@@ -125,24 +130,30 @@ const JobDetails: React.FC = () => {
           {/* Left Column: Main Job Info */}
           <div className="lg:col-span-2 space-y-8">
             {/* Header Card */}
-            <div className="bg-white p-8 rounded-3xl border border-[#f4f0e5] shadow-sm">
-              <span className="inline-block px-3 py-1 bg-[#32AADB]/10 text-[#32AADB] text-sm font-semibold rounded-full mb-4">
+            <div className="bg-white p-8 rounded-3xl border border-neutral-20 shadow-sm">
+              <span className="inline-block px-3 py-1 bg-primary-5/10 text-primary-5 text-sm font-semibold rounded-full mb-4">
                 {job.department}
               </span>
-              <h1 className="text-3xl md:text-4xl font-bold text-[#0d0d0d] mb-4 leading-tight">
+              <h1 className="text-3xl md:text-4xl font-bold text-neutral-5 mb-4 leading-tight">
                 {job.title}
               </h1>
 
-              <div className="flex flex-wrap gap-4 text-sm text-[#4a4a4a] mb-6">
-                <div className="flex items-center gap-1.5 bg-[#f8f6f1] px-3 py-1.5 rounded-lg">
-                  <FiMapPin className="text-[#32AADB]" /> {job.location}
+              <div className="flex flex-wrap gap-4 text-sm text-neutral-10 mb-6">
+                <div className="flex items-center gap-1.5 bg-background-5 px-3 py-1.5 rounded-lg">
+                  Salary: {job?.salary?.currency || "₹"}
+                  {job?.salary?.min.toLocaleString()} -{" "}
+                  {job?.salary?.currency || "₹"}
+                  {job?.salary?.max.toLocaleString()}
                 </div>
-                <div className="flex items-center gap-1.5 bg-[#f8f6f1] px-3 py-1.5 rounded-lg">
-                  <FiBriefcase className="text-[#32AADB]" />{" "}
+                <div className="flex items-center gap-1.5 bg-background-5 px-3 py-1.5 rounded-lg">
+                  <FiMapPin className="text-primary-5" /> {job.location}
+                </div>
+                <div className="flex items-center gap-1.5 bg-background-5 px-3 py-1.5 rounded-lg">
+                  <FiBriefcase className="text-primary-5" />{" "}
                   {job.employmentType.replace("_", " ")}
                 </div>
-                <div className="flex items-center gap-1.5 bg-[#f8f6f1] px-3 py-1.5 rounded-lg">
-                  <FiUsers className="text-[#32AADB]" /> {job.openings}{" "}
+                <div className="flex items-center gap-1.5 bg-background-5 px-3 py-1.5 rounded-lg">
+                  <FiUsers className="text-primary-5" /> {job.openings}{" "}
                   {job.openings === 1 ? "Opening" : "Openings"}
                 </div>
 
@@ -163,8 +174,8 @@ const JobDetails: React.FC = () => {
                 )}
               </div>
 
-              <div className="prose max-w-none text-[#4a4a4a]">
-                <h3 className="text-xl font-bold text-[#0d0d0d] mb-3">
+              <div className="prose max-w-none text-neutral-10">
+                <h3 className="text-xl font-bold text-neutral-5 mb-3">
                   Job Description
                 </h3>
                 <p className="leading-relaxed whitespace-pre-line">
@@ -175,15 +186,15 @@ const JobDetails: React.FC = () => {
 
             {/* Skills */}
             {job.skills?.length > 0 && (
-              <div className="bg-white p-6 rounded-2xl border border-[#f4f0e5] shadow-sm">
-                <h3 className="text-lg font-bold text-[#0d0d0d] mb-4">
+              <div className="bg-white p-6 rounded-2xl border border-neutral-20 shadow-sm">
+                <h3 className="text-lg font-bold text-neutral-5 mb-4">
                   Required Skills
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {job.skills.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="bg-[#f8f6f1] text-[#4a4a4a] text-sm px-3 py-1.5 rounded-lg border border-[#f4f0e5]"
+                      className="bg-background-5 text-neutral-10 text-sm px-3 py-1.5 rounded-lg border border-neutral-20"
                     >
                       {skill}
                     </span>
@@ -194,17 +205,17 @@ const JobDetails: React.FC = () => {
 
             {/* Responsibilities */}
             {job.responsibilities?.length > 0 && (
-              <div className="bg-white p-8 rounded-3xl border border-[#f4f0e5] shadow-sm">
-                <h3 className="text-xl font-bold text-[#0d0d0d] mb-6">
+              <div className="bg-white p-8 rounded-3xl border border-neutral-20 shadow-sm">
+                <h3 className="text-xl font-bold text-neutral-5 mb-6">
                   Key Responsibilities
                 </h3>
                 <ul className="space-y-3">
                   {job.responsibilities.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 text-[#4a4a4a]"
+                      className="flex items-start gap-3 text-neutral-10"
                     >
-                      <FiCheckCircle className="w-5 h-5 text-[#32AADB] flex-shrink-0 mt-1" />
+                      <FiCheckCircle className="w-5 h-5 text-primary-5 shrink-0 mt-1" />
                       <span className="leading-relaxed">{item}</span>
                     </li>
                   ))}
@@ -214,17 +225,17 @@ const JobDetails: React.FC = () => {
 
             {/* Qualifications */}
             {job.qualifications?.length > 0 && (
-              <div className="bg-white p-8 rounded-3xl border border-[#f4f0e5] shadow-sm">
-                <h3 className="text-xl font-bold text-[#0d0d0d] mb-6">
+              <div className="bg-white p-8 rounded-3xl border border-neutral-20 shadow-sm">
+                <h3 className="text-xl font-bold text-neutral-5 mb-6">
                   Qualifications
                 </h3>
                 <ul className="space-y-3">
                   {job.qualifications.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 text-[#4a4a4a]"
+                      className="flex items-start gap-3 text-neutral-10"
                     >
-                      <FiAward className="w-5 h-5 text-[#32AADB] flex-shrink-0 mt-0.5" />
+                      <FiAward className="w-5 h-5 text-primary-5 shrink-0 mt-0.5" />
                       <span className="leading-relaxed">{item}</span>
                     </li>
                   ))}
@@ -236,8 +247,8 @@ const JobDetails: React.FC = () => {
           {/* Right Column: Sidebar (Skills, Perks, Apply) */}
           <div className="space-y-6">
             {/* Apply Box */}
-            <div className="bg-[#0d0d0d] p-8 rounded-3xl shadow-xl text-center relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#32AADB] rounded-full blur-[80px] opacity-30 -translate-y-1/2 translate-x-1/2"></div>
+            <div className="bg-neutral-5 p-8 rounded-3xl shadow-xl text-center relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary-5 rounded-full blur-[80px] opacity-30 -translate-y-1/2 translate-x-1/2"></div>
 
               <h3 className="text-xl font-bold text-white mb-2 relative z-10">
                 {isDeadlinePassed
@@ -261,7 +272,7 @@ const JobDetails: React.FC = () => {
               ) : (
                 <button
                   onClick={() => setIsApplyModalOpen(true)}
-                  className="w-full bg-[#32AADB] hover:bg-[#2a91bb] text-white py-3 rounded-lg font-semibold transition-all relative z-10"
+                  className="w-full bg-primary-5 hover:bg-[#2a91bb] text-white py-3 rounded-lg font-semibold transition-all relative z-10"
                 >
                   Apply Now
                 </button>
@@ -269,7 +280,7 @@ const JobDetails: React.FC = () => {
 
               <button
                 onClick={handleReferOpportunity}
-                className="w-full mt-3 bg-transparent border border-gray-600 hover:border-[#32AADB] hover:text-[#32AADB] text-gray-300 py-3 rounded-lg font-semibold transition-all relative z-10 flex items-center justify-center gap-2"
+                className="w-full mt-3 bg-transparent border border-gray-600 hover:border-primary-5 hover:text-primary-5 text-gray-300 py-3 rounded-lg font-semibold transition-all relative z-10 flex items-center justify-center gap-2"
               >
                 <FiShare2 /> Refer to a connection
               </button>
@@ -277,12 +288,12 @@ const JobDetails: React.FC = () => {
 
             {/* Perks */}
             {/* {job.perks?.length > 0 && (
-              <div className="bg-white p-6 rounded-2xl border border-[#f4f0e5] shadow-sm">
-                <h3 className="text-lg font-bold text-[#0d0d0d] mb-4">Perks & Benefits</h3>
+              <div className="bg-white p-6 rounded-2xl border border-neutral-20 shadow-sm">
+                <h3 className="text-lg font-bold text-neutral-5 mb-4">Perks & Benefits</h3>
                 <ul className="space-y-3">
                   {job.perks.map((perk, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-[#4a4a4a] text-sm">
-                      <FiStar className="w-4 h-4 text-[#f17556] flex-shrink-0 mt-0.5" />
+                    <li key={idx} className="flex items-start gap-2 text-neutral-10 text-sm">
+                      <FiStar className="w-4 h-4 text-[#f17556] shrink-0 mt-0.5" />
                       <span>{perk}</span>
                     </li>
                   ))}
