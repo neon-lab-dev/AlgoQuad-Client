@@ -139,12 +139,17 @@ const JobDetails: React.FC = () => {
               </h1>
 
               <div className="flex flex-wrap gap-4 text-sm text-neutral-10 mb-6">
-                <div className="flex items-center gap-1.5 bg-background-5 px-3 py-1.5 rounded-lg">
-                  Salary: {job?.salary?.currency || "₹"}
-                  {job?.salary?.min.toLocaleString()} -{" "}
-                  {job?.salary?.currency || "₹"}
-                  {job?.salary?.max.toLocaleString()}
-                </div>
+                {job?.salary &&
+                  job?.salary?.min !== 0 &&
+                  (job?.salary?.min > 0 || job?.salary?.max > 0) && (
+                    <div className="flex items-center gap-1.5 bg-background-5 px-3 py-1.5 rounded-lg">
+                      Salary: {job?.salary?.currency || "₹"}
+                      {job?.salary?.min.toLocaleString()} -{" "}
+                      {job?.salary?.currency || "₹"}
+                      {job?.salary?.max.toLocaleString()}
+                    </div>
+                  )}
+
                 <div className="flex items-center gap-1.5 bg-background-5 px-3 py-1.5 rounded-lg">
                   <FiMapPin className="text-primary-5" /> {job.location}
                 </div>
