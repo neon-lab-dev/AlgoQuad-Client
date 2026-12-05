@@ -10,10 +10,10 @@ const NAV_LINKS = [
   { id: 'about', label: 'About Us' },
   { id: 'services', label: 'Our Services' },
   { id: 'why-us', label: 'Why Choose Us' },
-  { id: 'contact', label: 'Contact Us' },
 ];
 
 const Navbar = () => {
+  const pathname = useLocation().pathname;
   const [activeId, setActiveId] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -125,6 +125,23 @@ const Navbar = () => {
                 </a>
               );
             })}
+            <a
+                  href="/career"
+                  className={`
+                    relative font-medium transition-colors
+                    ${pathname === '/career' ? 'text-[#32AADB]' : 'text-[#4a4a4a] hover:text-[#32AADB]'}
+                  `}
+                >
+                  Job Openings
+                  {/* Active underline */}
+                  <span
+                    className={`
+                      absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-[#32AADB]
+                      origin-center transition-transform duration-300
+                      ${pathname === '/career' ? 'scale-x-100' : 'scale-x-0'}
+                    `}
+                  />
+                </a>
           </div>
 
           {/* Desktop CTA */}

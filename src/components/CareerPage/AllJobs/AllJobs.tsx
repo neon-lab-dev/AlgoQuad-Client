@@ -227,7 +227,7 @@ const AllJobs: React.FC = () => {
                       </div>
 
                       {/* Salary (Added Here) */}
-                      {job?.salary &&
+                      {job?.salary && job?.salary?.min !== 0 &&
                         (job?.salary?.min > 0 || job?.salary?.max > 0) && (
                           <div className="flex items-center gap-1.5 text-sm text-neutral-10 font-semibold">
                             <span>
